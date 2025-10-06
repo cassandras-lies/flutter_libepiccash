@@ -18,47 +18,47 @@ public class FlutterLibepiccashPlugin: NSObject, FlutterPlugin {
   }
 
   public func dummyMethodToEnforceBundling() {
-       wallet_init("const char *config",
-                       "const char *mnemonic",
-                       "const char *password",
-                       "const char *name");
-           get_mnemonic();
-           rust_open_wallet("const char *config",
-                            "const char *password");
-           rust_wallet_balances("const char *wallet", "const char *refresh", "const char *min_confirmations");
-           rust_recover_from_mnemonic("const char *config",
-                                      "const char *password",
-                                      "const char *mnemonic",
-                                      "const char *name");
+       let _ = wallet_init("config",
+                           "mnemonic",
+                           "password",
+                           "name");
+       let _ = get_mnemonic();
+       let _ = rust_open_wallet("config",
+                                "password");
+       let _ = rust_wallet_balances("wallet", "refresh", "min_confirmations");
+       let _ = rust_recover_from_mnemonic("config",
+                                          "password",
+                                          "mnemonic",
+                                          "name");
 
-           rust_wallet_scan_outputs("const char *wallet",
-                                    "const char *start_height", "onst char *number_of_blocks");
+       let _ = rust_wallet_scan_outputs("wallet",
+                                        "start_height", "number_of_blocks");
 
-           rust_create_tx("const char *wallet",
-                          "const char *amount",
-                          "const char *to_address",
-                          "const char *secret_key_index", "const char *epicbox_config",
-                          "const char *minimum_confirmations", "const char *note");
-           rust_txs_get("const char *wallet",
-                        "const char *refresh_from_node");
-           rust_tx_cancel("const char *wallet", "const char *tx_id");
+       let _ = rust_create_tx("wallet",
+                              "amount",
+                              "to_address",
+                              "secret_key_index", "epicbox_config",
+                              "minimum_confirmations", "note");
+       let _ = rust_txs_get("wallet",
+                            "refresh_from_node");
+       let _ = rust_tx_cancel("wallet", "tx_id");
 
-           rust_get_chain_height("const char *config");
-           rust_delete_wallet("const char *wallet",
-                              "const char *epicbox_config");
-           rust_get_wallet_address("const char *wallet", "const char *index", "const char *epicbox_config");
-           rust_validate_address("const char *address");
-           rust_get_tx_fees("const char *wallet", "const char *c_amount", "const char *min_confirmations");
+       let _ = rust_get_chain_height("config");
+       let _ = rust_delete_wallet("wallet",
+                                  "epicbox_config");
+       let _ = rust_get_wallet_address("wallet", "index", "epicbox_config");
+       let _ = rust_validate_address("address");
+       let _ = rust_get_tx_fees("wallet", "c_amount", "min_confirmations");
 
-           rust_tx_send_http("const char *wallet", "const char *selection_strategy_is_use_all","const char *minimum_confirmations",
-                             "const char *message",
-                             "const char *amount",
-                             "const char *address");
-      rust_epicbox_listener_start("const char *wallet",
-                                           "const char *epicbox_config");
+       let _ = rust_tx_send_http("wallet", "selection_strategy_is_use_all","minimum_confirmations",
+                                 "message",
+                                 "amount",
+                                 "address");
+       let _ = rust_epicbox_listener_start("wallet",
+                                           "epicbox_config");
 
-       let handler  = UnsafeMutablePointer<Int>.allocate(capacity: 1);
-      _listener_cancel(handler);
+       let handler = UnsafeMutablePointer<Int>.allocate(capacity: 1);
+       let _ = _listener_cancel(handler);
             // ...
             // This code will force the bundler to use these functions, but will never be called
   }
